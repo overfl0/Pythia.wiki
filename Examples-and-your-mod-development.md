@@ -9,7 +9,7 @@ In SQF (debug console), execute:
 ["pythia.test"] call py3_fnc_callExtension
 ```
 
-This should reply with a `OK` hint message, if Pythia is working correctly. If it doesn't, ensure you've installed the right version of Python (currently 3.5 is supported) and that you're using 64-bit Python if you're using 64-bit Arma and 32-bit Python otherwise. You can install both Python versions to be safe.
+This should reply with a `OK` hint message, if Pythia is working correctly. If it doesn't, ensure you've disabled BattlEye.
 
 ```
 ["pythia.ping", ["first", "second", 3]] call py3_fnc_callExtension
@@ -59,3 +59,9 @@ In SQF:
 ```
 
 Result: `[0, 3, 6, 9, 12, 15]`
+
+
+Additional examples
+===================
+
+You can access additional and more up to date examples here: https://github.com/overfl0/Pythia/tree/next/examples
