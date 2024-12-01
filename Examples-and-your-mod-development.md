@@ -1,5 +1,5 @@
-Running
--------
+Testing if it works
+-------------------
 
 Run Arma 3 with `-mod=@Pythia`.
 
@@ -17,21 +17,39 @@ This should reply with a `OK` hint message, if Pythia is working correctly. If i
 
 This should echo back all the arguments you're passing to the function.
 
-In general, to call a custom (non-internal function), do the following:
+Running your own code
+---------------------
 
+1. Open the directory of your Arma mod (Pythia assumes you have a mod, because you need to have a place to call the SQF from, anyway).
+
+2. Create a directory that will hold your python code; its name doesn't really matter, but let's name it `python_code` for this example.
+
+3. Create a `python_code\$PYTHIA$` file and put your module name inside. Again, let's assume `samplemodule` as the file contents, for this example.
+
+4. Create a `python_code\__init__.py` file and put your code there. This works as a regular python package so you can also add other files there, your can import them, etc...
+
+5. Run Arma with `-mod=@Pythia;@MyAwesomeModule` (or you can just enable them in the launcher, instead)
+
+6. Call your python code from the debug console, by typing:
 ```
-["python.samplemodule.sample_function", ["first", "second", 3]] call py3_fnc_callExtension)
+["samplemodule.sample_function", ["first", "second", 3]] call py3_fnc_callExtension)
 ```
 
-This will open the directory `Arma 3\python`, load the file `samplemodule.py`,
-call the python function `sample_function("first", "second", 3)` and return the
+This will open the directory `@MyAwesomeModule\python_code\`, load the package there, by loading `__init__.py`, and internally name it `samplemodule`, call the python function `sample_function("first", "second", 3)` and return the
 value returned by that function to SQF.
 
-Of course, you first need to create such a file.
+To sum up, this is how your directory structure should look like:
+```
+@MyAwesomeMod/
+├── Addons/  # (...)
+└── python_code/  # Can be named however you want; you can have more than one
+    ├── $PYTHIA$  # Contains the name of your python package, for example: samplemodule
+    └── __init__.py  # Contains the function called (or imports other files)
+```
 
 Examples:
 ---------
-In samplemodule.py:
+In `__init__.py`:
 ```python
 def print_args(*args):
     return_string = 'Received args: {}'.format(args)
@@ -40,14 +58,14 @@ def print_args(*args):
 
 In SQF:
 ```
-["python.samplemodule.print_args", ["First", "Second", 3]] call py3_fnc_callExtension
+["samplemodule.print_args", ["First", "Second", 3]] call py3_fnc_callExtension
 ```
 
 Result: `"Received args: ('First', 'Second', 3)"`
 
 ---
 
-In samplemodule.py:
+In `__init__.py`:
 ```python
 def get_multiples(multiplier, count):
     return [i * multiplier for i in range(count)]
@@ -55,7 +73,7 @@ def get_multiples(multiplier, count):
 
 In SQF:
 ```
-["python.samplemodule.get_multiples", [3, 6]] call py3_fnc_callExtension
+["samplemodule.get_multiples", [3, 6]] call py3_fnc_callExtension
 ```
 
 Result: `[0, 3, 6, 9, 12, 15]`
